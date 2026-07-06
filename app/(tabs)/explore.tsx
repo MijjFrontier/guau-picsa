@@ -20,7 +20,7 @@ export default function ExploreScreen() {
   const [activeTab, setActiveTab] = useState<SubNavTab>('todo');
   const router = useRouter();
 
-  // Filter products by category
+  // Filtrar productos por categoría
   const pizzas = products.filter((p) => p.category === 'pizzas');
   const hamburguesas = products.filter((p) => p.category === 'hamburguesas');
 
@@ -64,10 +64,10 @@ export default function ExploreScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Green Header Area */}
+      {/* Área verde del encabezado */}
       <View style={styles.header}>
         <SafeAreaView style={styles.headerSafe}>
-          {/* Top Bar (Menu, Location, Profile) */}
+          {/* Barra superior (Menú, Ubicación, Perfil) */}
           <View style={styles.topBar}>
             <TouchableOpacity style={styles.headerIconBtn}>
               <MaterialIcons name="menu" size={24} color="#ffffff" />
@@ -82,9 +82,9 @@ export default function ExploreScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Sub Navigation Tabs */}
+          {/* Pestañas de subnavegación */}
           <View style={styles.subNavBar}>
-            {/* Tab: Todo */}
+            {/* Pestaña: Todo */}
             <TouchableOpacity 
               style={styles.subNavTab}
               onPress={() => setActiveTab('todo')}
@@ -93,7 +93,7 @@ export default function ExploreScreen() {
               {activeTab === 'todo' && <View style={styles.dotIndicator} />}
             </TouchableOpacity>
 
-            {/* Tab: Populares */}
+            {/* Pestaña: Populares */}
             <TouchableOpacity 
               style={styles.subNavTab}
               onPress={() => setActiveTab('populares')}
@@ -102,7 +102,7 @@ export default function ExploreScreen() {
               {activeTab === 'populares' && <View style={styles.dotIndicator} />}
             </TouchableOpacity>
 
-            {/* Tab: Cercanos */}
+            {/* Pestaña: Cercanos */}
             <TouchableOpacity 
               style={styles.subNavTab}
               onPress={() => setActiveTab('cercanos')}
@@ -111,7 +111,7 @@ export default function ExploreScreen() {
               {activeTab === 'cercanos' && <View style={styles.dotIndicator} />}
             </TouchableOpacity>
 
-            {/* Tab: Mejor valorados */}
+            {/* Pestaña: Mejor valorados */}
             <TouchableOpacity 
               style={styles.subNavTab}
               onPress={() => setActiveTab('valorados')}
@@ -123,13 +123,13 @@ export default function ExploreScreen() {
         </SafeAreaView>
       </View>
 
-      {/* Main Overlapping Content Sheet */}
+      {/* Panel de contenido superpuesto principal */}
       <View style={styles.sheet}>
         <ScrollView 
           contentContainerStyle={styles.scrollContent} 
           showsVerticalScrollIndicator={false}
         >
-          {/* Section: Pizzas */}
+          {/* Sección: Pizzas */}
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Pizza</Text>
@@ -143,7 +143,7 @@ export default function ExploreScreen() {
             </View>
           </View>
 
-          {/* Section: Hamburguesas */}
+          {/* Sección: Hamburguesas */}
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Hamburguesas</Text>
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   header: {
-    backgroundColor: '#76b947', // primary-container (green)
+    backgroundColor: '#76b947', // contenedor primario (verde)
     height: Platform.OS === 'ios' ? 180 : 150,
     borderBottomLeftRadius: 40,
     borderBottomRightRadius: 40,
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     color: '#727a68',
     textAlign: 'center',
     lineHeight: 13,
-    height: 26, // fix height to prevent mismatch heights
+    height: 26, // fijar altura para evitar discrepancias de tamaño
     marginBottom: 8,
   },
   cardPrice: {

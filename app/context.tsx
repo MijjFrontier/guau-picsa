@@ -18,7 +18,7 @@ export interface Product {
 }
 
 export interface CartItem {
-  cartItemId: string; // unique ID for this cart entry (product id + extras hash)
+  cartItemId: string; // ID único para esta entrada del carrito (id del producto + hash de extras)
   product: Product;
   quantity: number;
   extras: ExtraItem[];
@@ -63,7 +63,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
 
-  // Listen to Auth State
+  // Escuchar el estado de autenticación
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -72,13 +72,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
-  // Listen to Realtime Database Products & Seed if Empty
+  // Escuchar los productos de Realtime Database e insertar si está vacío
   useEffect(() => {
     const productsRef = ref(database, 'products');
     const unsubscribe = onValue(productsRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        // Convert object dictionary to array
+        // Convertir el diccionario de objetos a un array
         const productList: Product[] = Object.keys(data).map((key) => ({
           id: key,
           ...data[key],
@@ -86,7 +86,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setProducts(productList);
         setProductsLoading(false);
       } else {
-        // Auto-seed if database is empty
+        // Auto-poblar si la base de datos está vacía
         seedDatabase();
       }
     });
@@ -94,7 +94,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, []);
 
-  // Listen to User Orders
+  // Escuchar los pedidos del usuario
   useEffect(() => {
     if (!user) {
       setOrders([]);
@@ -121,7 +121,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, [user]);
 
-  // Seeding helper to pre-fill the database
+  // Asistente de poblamiento para pre-llenar la base de datos
   const seedDatabase = async () => {
     const initialProducts: Record<string, Omit<Product, 'id'>> = {
       pizza_antonio: {
@@ -169,9 +169,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Cart operations
+  // Operaciones del carrito
   const addToCart = (product: Product, quantity: number, extras: ExtraItem[]) => {
-    // Generate a unique item key based on product ID and selected extras
+    // Generar una clave de elemento única basada en el ID del producto y los extras seleccionados
     const extrasHash = extras
       .map((e) => `${e.name}-${e.price}`)
       .sort()
@@ -205,7 +205,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = () => setCart([]);
 
-  // Submit Order to Firebase Realtime Database
+  // Enviar pedido a Firebase Realtime Database
   const submitOrder = async (): Promise<boolean> => {
     if (!user || cart.length === 0) return false;
 
@@ -214,7 +214,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return sum + (item.product.price + extrasCost) * item.quantity;
     }, 0);
 
-    const deliveryCost = 5.00; // S/ 5.00 delivery cost
+    const deliveryCost = 5.00; // Costo de envío de S/ 5.00
     const totalOrderCost = itemsTotal + deliveryCost;
 
     const orderData = {

@@ -3,7 +3,7 @@ import { initializeAuth, getReactNativePersistence, getAuth } from 'firebase/aut
 import { getDatabase } from 'firebase/database';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Firebase configuration using selected project prueba01-41216
+// Configuración de Firebase usando el proyecto seleccionado prueba01-41216
 const firebaseConfig = {
   apiKey: "AIzaSyDRAK4iWOyqGYeMlTQr5NxfhRwfs6Pl_04",
   authDomain: "prueba01-41216.firebaseapp.com",
@@ -14,10 +14,10 @@ const firebaseConfig = {
   appId: "1:843233452955:web:aa44032bb0759c9ad6f73e"
 };
 
-// Initialize Firebase
+// Inicializar Firebase
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// Initialize Auth with AsyncStorage persistence for React Native
+// Inicializar Auth con persistencia de AsyncStorage para React Native
 let auth;
 try {
   auth = initializeAuth(app, {

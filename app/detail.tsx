@@ -83,10 +83,10 @@ export default function ProductDetailScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Green Header Hero Area */}
+      {/* Área de encabezado verde principal */}
       <View style={styles.greenHeader}>
         <SafeAreaView style={styles.headerSafe}>
-          {/* Top Navigation */}
+          {/* Navegación superior */}
           <View style={styles.topBar}>
             <TouchableOpacity style={styles.navBtn} onPress={() => router.back()}>
               <MaterialIcons name="arrow-back" size={24} color="#ffffff" />
@@ -104,7 +104,7 @@ export default function ProductDetailScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Product Header Info inside Green Area */}
+          {/* Información de encabezado de producto dentro del área verde */}
           <View style={styles.headerInfo}>
             <Text style={styles.headerTitle}>{product.name}</Text>
             <Text style={styles.headerPrice}>S/ {product.price.toFixed(2)}</Text>
@@ -112,9 +112,9 @@ export default function ProductDetailScreen() {
         </SafeAreaView>
       </View>
 
-      {/* Main Overlapping Content Sheet */}
+      {/* Panel de contenido superpuesto principal */}
       <View style={styles.sheet}>
-        {/* Overlapping Product Image */}
+        {/* Imagen de producto superpuesta */}
         <View style={styles.imageOverlayContainer}>
           <Image source={{ uri: product.image }} style={styles.mainImage} contentFit="cover" />
         </View>
@@ -123,16 +123,16 @@ export default function ProductDetailScreen() {
           contentContainerStyle={styles.scrollContent} 
           showsVerticalScrollIndicator={false}
         >
-          {/* Product Title repeated centered */}
+          {/* Título de producto repetido al centro */}
           <Text style={styles.bodyProductTitle}>{product.name}</Text>
 
-          {/* Ingredients / Description */}
+          {/* Ingredientes / Descripción */}
           <Text style={styles.descriptionText}>{product.description}</Text>
 
-          {/* Extras Title */}
+          {/* Título de extras */}
           <Text style={styles.extrasTitle}>Añadir ingredientes extra</Text>
 
-          {/* Horizontal Extras List */}
+          {/* Lista horizontal de extras */}
           <ScrollView 
             horizontal 
             showsHorizontalScrollIndicator={false} 
@@ -156,7 +156,7 @@ export default function ProductDetailScreen() {
             })}
           </ScrollView>
 
-          {/* Add to Cart Action Button */}
+          {/* Botón de acción Añadir al carrito */}
           <TouchableOpacity style={styles.addToCartBtn} onPress={handleAddToCart}>
             <MaterialIcons name="shopping-bag" size={22} color="#ffffff" style={styles.btnIcon} />
             <Text style={styles.addToCartBtnText}>Añadir al carrito</Text>
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   greenHeader: {
-    backgroundColor: '#76b947', // primary-container (green)
+    backgroundColor: '#76b947', // contenedor primario (verde)
     height: Platform.OS === 'ios' ? 350 : 330,
     borderBottomLeftRadius: 40,
     borderBottomRightRadius: 40,
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -100,
     left: '50%',
-    marginLeft: -100, // half of width (200)
+    marginLeft: -100, // mitad del ancho (200)
     width: 200,
     height: 200,
     borderRadius: 100,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    paddingTop: 135, // increased from 110 to give a beautiful gap below the circular image
+    paddingTop: 135, // incrementado para dejar un espacio libre debajo de la pizza circular
     paddingHorizontal: 20,
     paddingBottom: 40,
     alignItems: 'center',
@@ -262,33 +262,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bodyProductTitle: {
-    fontSize: 28, // increased from 24
+    fontSize: 28, // incrementado de 24
     fontWeight: '800',
     fontFamily: 'Plus Jakarta Sans',
     color: '#101c2c',
     textAlign: 'center',
-    marginBottom: 32, // increased from 20 for more space
+    marginBottom: 32, // incrementado de 20 para dar más espacio
   },
   descriptionText: {
-    fontSize: 16, // increased from 14
+    fontSize: 16, // incrementado de 14
     color: '#727a68',
     textAlign: 'center',
-    lineHeight: 24, // increased from 22
+    lineHeight: 24, // incrementado de 22
     paddingHorizontal: 16,
-    marginBottom: 48, // increased from 32 for more space
+    marginBottom: 48, // incrementado de 32 para dar más espacio
   },
   extrasTitle: {
-    fontSize: 20, // increased from 17
+    fontSize: 20, // incrementado de 17
     fontWeight: '700',
     color: '#101c2c',
     textAlign: 'center',
-    marginBottom: 24, // increased from 20 for more space
+    marginBottom: 24, // incrementado de 20 para dar más espacio
     fontFamily: 'Plus Jakarta Sans',
   },
   extrasScroll: {
     paddingHorizontal: 10,
     paddingBottom: 4,
-    marginBottom: 55, // increased from 45 for more space
+    marginBottom: 55, // incrementado de 45 para dar más espacio
     gap: 12,
   },
   extraCard: {
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
   },
   extraName: {
-    fontSize: 14, // increased from 13
+    fontSize: 14, // incrementado de 13
     fontWeight: '600',
     color: '#101c2c',
     marginLeft: 8,
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
     color: '#ff7e47',
   },
   addToCartBtn: {
-    backgroundColor: '#ff7e47', // secondary-container (Orange)
+    backgroundColor: '#ff7e47', // contenedor secundario (naranja)
     width: '90%',
     height: 56,
     borderRadius: 20,
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   },
   addToCartBtnText: {
     color: '#ffffff',
-    fontSize: 18, // increased from 16
+    fontSize: 18, // incrementado de 16
     fontWeight: '700',
   },
   errorContainer: {

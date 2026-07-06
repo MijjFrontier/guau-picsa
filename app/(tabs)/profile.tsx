@@ -32,7 +32,7 @@ export default function ProfileScreen() {
         onPress: async () => {
           try {
             await signOut(auth);
-            // Context will automatically trigger redirect to login
+            // El contexto disparará automáticamente la redirección al login
           } catch (e) {
             Alert.alert('Error', 'No se pudo cerrar la sesión.');
           }
@@ -84,7 +84,7 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Header Area (Green Background) */}
+      {/* Área del encabezado (Fondo verde) */}
       <View style={styles.header}>
         <SafeAreaView style={styles.headerSafe}>
           <View style={styles.topBar}>
@@ -97,7 +97,7 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Profile Details */}
+          {/* Detalles del perfil */}
           <View style={styles.profileDetails}>
             <View style={styles.avatarBorder}>
               <Image
@@ -114,11 +114,11 @@ export default function ProfileScreen() {
         </SafeAreaView>
       </View>
 
-      {/* Main Content Sheet */}
+      {/* Panel de contenido principal */}
       <View style={styles.sheet}>
         <ScrollView contentContainerStyle={styles.sheetScroll} showsVerticalScrollIndicator={false}>
           {showOrders ? (
-            /* Orders History View */
+            /* Vista del historial de pedidos */
             <View style={styles.ordersSection}>
               <View style={styles.sectionHeader}>
                 <TouchableOpacity style={styles.backToMenuRow} onPress={() => setShowOrders(false)}>
@@ -143,14 +143,14 @@ export default function ProfileScreen() {
                   data={orders}
                   renderItem={renderOrderCard}
                   keyExtractor={(item) => item.id || ''}
-                  scrollEnabled={false} // Nested inside ScrollView
+                  scrollEnabled={false} // Anidado dentro de ScrollView
                 />
               )}
             </View>
           ) : (
-            /* Options list */
+            /* Lista de opciones */
             <View style={styles.optionsList}>
-              {/* Option: Mis Pedidos */}
+              {/* Opción: Mis Pedidos */}
               <TouchableOpacity style={styles.optionItem} onPress={() => setShowOrders(true)}>
                 <View style={styles.optionLeft}>
                   <View style={styles.iconCircle}>
@@ -168,7 +168,7 @@ export default function ProfileScreen() {
                 </View>
               </TouchableOpacity>
 
-              {/* Option: Direcciones */}
+              {/* Opción: Direcciones de Entrega */}
               <TouchableOpacity style={styles.optionItem}>
                 <View style={styles.optionLeft}>
                   <View style={styles.iconCircle}>
@@ -179,7 +179,7 @@ export default function ProfileScreen() {
                 <MaterialIcons name="chevron-right" size={20} color="#727a68" />
               </TouchableOpacity>
 
-              {/* Option: Pagos */}
+              {/* Opción: Métodos de Pago */}
               <TouchableOpacity style={styles.optionItem}>
                 <View style={styles.optionLeft}>
                   <View style={styles.iconCircle}>
@@ -190,7 +190,7 @@ export default function ProfileScreen() {
                 <MaterialIcons name="chevron-right" size={20} color="#727a68" />
               </TouchableOpacity>
 
-              {/* Option: Cupones */}
+              {/* Opción: Cupones */}
               <TouchableOpacity style={styles.optionItem}>
                 <View style={styles.optionLeft}>
                   <View style={styles.iconCircle}>
@@ -201,7 +201,7 @@ export default function ProfileScreen() {
                 <MaterialIcons name="chevron-right" size={20} color="#727a68" />
               </TouchableOpacity>
 
-              {/* Option: Configuración */}
+              {/* Opción: Configuración */}
               <TouchableOpacity style={styles.optionItem}>
                 <View style={styles.optionLeft}>
                   <View style={styles.iconCircle}>
@@ -214,7 +214,7 @@ export default function ProfileScreen() {
             </View>
           )}
 
-          {/* Logout Button */}
+          {/* Botón de Cerrar Sesión */}
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
             <MaterialIcons name="logout" size={20} color="#ba1a1a" style={styles.logoutIcon} />
             <Text style={styles.logoutText}>Cerrar Sesión</Text>
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8f9ff',
   },
   header: {
-    backgroundColor: '#76b947', // primary-container
+    backgroundColor: '#76b947', // contenedor primario
     height: Platform.OS === 'ios' ? 290 : 270,
     borderBottomLeftRadius: 40,
     borderBottomRightRadius: 40,
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   },
   sheet: {
     flex: 1,
-    backgroundColor: '#ffffff', // white container
+    backgroundColor: '#ffffff', // contenedor blanco
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
     marginTop: -40,

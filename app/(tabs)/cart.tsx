@@ -20,7 +20,7 @@ export default function CartScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
-  // Calculate pricing
+  // Calcular precios
   const subtotal = cart.reduce((sum, item) => {
     const extrasCost = item.extras.reduce((s, e) => s + e.price, 0);
     return sum + (item.product.price + extrasCost) * item.quantity;
@@ -110,7 +110,7 @@ export default function CartScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Green Header Area */}
+      {/* Área verde del encabezado */}
       <View style={styles.greenHeader}>
         <SafeAreaView style={styles.headerSafe}>
           <View style={styles.topBar}>
@@ -123,7 +123,7 @@ export default function CartScreen() {
         </SafeAreaView>
       </View>
 
-      {/* White Overlapping Content Sheet */}
+      {/* Panel de contenido superpuesto blanco */}
       <View style={styles.sheet}>
         <FlatList
           data={cart}
@@ -148,17 +148,17 @@ export default function CartScreen() {
         }
       />
 
-      {/* Checkout Summary Area */}
+      {/* Área de resumen de compra (Checkout) */}
       {cart.length > 0 && (
         <View style={styles.summaryContainer}>
-          {/* Promo code mockup */}
+          {/* Código de promoción ficticio */}
           <TouchableOpacity style={styles.promoButton}>
             <MaterialIcons name="confirmation-number" size={20} color="#76b947" />
             <Text style={styles.promoText}>Agregar código de promoción</Text>
             <MaterialIcons name="chevron-right" size={20} color="#727a68" />
           </TouchableOpacity>
 
-          {/* Pricing Calculations */}
+          {/* Cálculos de precios */}
           <View style={styles.calcContainer}>
             <View style={styles.calcRow}>
               <Text style={styles.calcLabel}>Subtotal</Text>
@@ -174,7 +174,7 @@ export default function CartScreen() {
             </View>
           </View>
 
-          {/* Action Button */}
+          {/* Botón de acción */}
           <TouchableOpacity 
             style={styles.confirmBtn} 
             onPress={handleConfirmOrder}
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 20,
     paddingTop: 16,
-    paddingBottom: 250, // Space for checkout block
+    paddingBottom: 250, // Espacio para el bloque de checkout
   },
   cartItem: {
     flexDirection: 'row',
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   },
   summaryContainer: {
     position: 'absolute',
-    bottom: Platform.OS === 'ios' ? 88 : 70, // Align exactly above bottom tabs
+    bottom: Platform.OS === 'ios' ? 88 : 70, // Alinear exactamente sobre las pestañas inferiores
     left: 0,
     right: 0,
     backgroundColor: '#ffffff',
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Plus Jakarta Sans',
   },
   confirmBtn: {
-    backgroundColor: '#ff7e47', // secondary-container (Orange)
+    backgroundColor: '#ff7e47', // contenedor secundario (naranja)
     borderRadius: 16,
     height: 56,
     flexDirection: 'row',
